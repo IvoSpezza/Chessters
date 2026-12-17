@@ -1,0 +1,10 @@
+Exo 2
+=====
+
+Designed by: Natanael Gama
+
+This font is free and open source, released under the SIL Open Font License 1.1 (https://scripts.sil.org/OFL).
+You may use it in personal and commercial projects with no fee and no attribution
+required. Web fonts (woff2) and a ready-to-use CSS file are included.
+
+Distributed by Fonts.Free (https://fonts.free/fonts/exo-2/).

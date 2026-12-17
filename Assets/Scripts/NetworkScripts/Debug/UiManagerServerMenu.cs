@@ -1,27 +1,62 @@
 
 using UnityEngine;
-using UnityEngine.UI;
 using TMPro;
+using UnityEngine.UIElements;
 
 public class UiManagerServerMenu : MonoBehaviour
 {
+    private UIDocument _menu;
+
+
     [Header("Botones")]
-    [SerializeField] private Button hostButton;
-    [SerializeField] private Button joinButton;
+    private Button _playButt;
+    private Button _optionsButt;
+    private Button _extraButt;
+    private Button _exitButt;
+
+    private Button _hostButton;
+    private Button _joinButton;
+
+    [Header("Contenedores")]
+    private VisualElement _playOptions;
+    private VisualElement _options;
+
+    private VisualElement _active;
 
     [Header("Conexión")]
     [Tooltip("En modo Steam se utiliza para ingresar el SteamID del Host. En modo Local permanece oculto.")]
-    [SerializeField] private TMP_InputField ipInput;
+    private TMP_InputField ipInput;
 
     [Header("Jugador")]
     [Tooltip("Nombre que se mostrará sobre el personaje durante la partida.")]
-    [SerializeField] private TMP_InputField playerNameInput;
+    private TMP_InputField playerNameInput;
 
     [Header("Mensajes")]
     [Tooltip("Opcional: texto donde se muestran los errores de conexión.")]
-    [SerializeField] private TMP_Text errorText;
+    private TMP_Text errorText;
 
     private SessionManager _session;
+
+    private void OnEnable()
+    {
+        GetUiElements();
+    }
+
+    private void GetUiElements()
+    {
+        _menu = GetComponent<UIDocument>();
+
+        VisualElement root = _menu.rootVisualElement;
+
+        _playButt = root.Q<Button>("Playb");
+        _optionsButt = root.Q<Button>("Optionsb");
+        _extraButt = root.Q<Button>("Extrasb");
+        _exitButt = root.Q<Button>("Exitb");
+
+        _playOptions = root.Q<VisualElement>("PlayOptions");
+        _options = root.Q<VisualElement>("Options");
+        _active = _playOptions;
+    }
 
     private void Start()
     {
@@ -34,18 +69,14 @@ public class UiManagerServerMenu : MonoBehaviour
             );
 
             return;
-        }
-
-        if (hostButton != null)
-            hostButton.onClick.AddListener(OnHostClicked);
-
-        if (joinButton != null)
-            joinButton.onClick.AddListener(OnJoinClicked);
+        }      
 
         if (errorText != null)
             errorText.text = "";
 
         ConfigureConnectionInput();
+
+        ButtonConecter();
 
         if (playerNameInput == null && ipInput != null)
             CreatePlayerNameInput();
@@ -61,14 +92,7 @@ public class UiManagerServerMenu : MonoBehaviour
 
     private void OnDestroy()
     {
-        if (hostButton != null)
-            hostButton.onClick.RemoveListener(OnHostClicked);
-
-        if (joinButton != null)
-            joinButton.onClick.RemoveListener(OnJoinClicked);
-
-        if (_session != null)
-            _session.OnConnectionError -= ShowError;
+        ButtonDisconecter();
     }
 
     // =========================================================
@@ -135,6 +159,24 @@ public class UiManagerServerMenu : MonoBehaviour
     // BOTONES
     // =========================================================
 
+    private void PlayButClick()
+    {
+        ShowVisualElement(_playOptions);   
+       
+    }
+    private void OptionsButClick()
+    {
+        ShowVisualElement(_options);
+    }
+    private void ExtrasButClick()
+    {
+        Debug.Log("ext");
+    }
+    private void ExitButClick()
+    {
+
+    }
+
     private void OnHostClicked()
     {
         ClearError();
@@ -172,6 +214,13 @@ public class UiManagerServerMenu : MonoBehaviour
         }
     }
 
+    private void ShowVisualElement(VisualElement elementToShow)
+    {
+        _active.style.display = DisplayStyle.None;
+        _active = elementToShow;
+        _active.style.display = DisplayStyle.Flex;
+    }
+
     // =========================================================
     // NOMBRE DEL JUGADOR
     // =========================================================
@@ -189,7 +238,7 @@ public class UiManagerServerMenu : MonoBehaviour
     }
 
     // =========================================================
-    // MENSAJES
+    // MENSAJES Y FACILIDADES
     // =========================================================
 
     private void ShowError(string message)
@@ -203,4 +252,49 @@ public class UiManagerServerMenu : MonoBehaviour
         if (errorText != null)
             errorText.text = "";
     }
+
+    private void ButtonConecter()
+    {
+        if (_playButt != null)
+            _playButt.clicked += PlayButClick;
+
+        if (_optionsButt != null)
+            _optionsButt.clicked += OptionsButClick;
+
+        if (_extraButt != null)
+            _extraButt.clicked += ExtrasButClick;
+
+        if (_exitButt != null)
+            _exitButt.clicked += ExitButClick;
+
+        if (_hostButton != null)
+            _hostButton.clicked += OnHostClicked;
+
+        if (_joinButton != null)
+            _joinButton.clicked += OnJoinClicked;
+    }
+    private void ButtonDisconecter()
+    {
+        if (_playButt != null)
+            _playButt.clicked -= PlayButClick;
+
+        if (_optionsButt != null)
+            _optionsButt.clicked -= OptionsButClick;
+
+        if (_extraButt != null)
+            _extraButt.clicked -= ExtrasButClick;
+
+        if (_exitButt != null)
+            _exitButt.clicked -= ExitButClick;
+
+        if (_hostButton != null)
+            _hostButton.clicked -= OnHostClicked;
+
+        if (_joinButton != null)
+            _hostButton.clicked -= OnHostClicked;
+
+        if (_session != null)
+            _session.OnConnectionError -= ShowError;
+    }
+
 }
