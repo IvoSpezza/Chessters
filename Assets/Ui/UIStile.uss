@@ -1,0 +1,123 @@
+.MenuButtonStyle {
+    flex-direction: column;
+    left: auto;
+    right: auto;
+    width: 90%;
+    margin-top: 1%;
+    margin-bottom: 1%;
+    height: 70px;
+    margin-right: 0%;
+    margin-left: 0%;
+    min-width: initial;
+    max-width: none;
+    max-height: 1333px;
+    min-height: 13px;
+    background-color: rgb(255, 246, 100);
+    -unity-background-image-tint-color: rgb(255, 255, 255);
+    font-size: 32px;
+    -unity-font-definition: url("project://database/Assets/TextMesh%20Pro/Examples%20&%20Extras/Fonts/Roboto-Bold.ttf?fileID=12800000&guid=4beb055f07aaff244873dec698d0363e&type=3#Roboto-Bold");
+    color: rgb(255, 176, 18);
+    -unity-text-outline-width: 8px;
+    -unity-text-outline-color: rgb(159, 112, 44);
+    -unity-font-style: normal;
+    letter-spacing: 17px;
+    word-spacing: 2px;
+    border-top-width: 8px;
+    border-right-width: 8px;
+    border-bottom-width: 8px;
+    border-left-width: 8px;
+    border-top-left-radius: 22px;
+    border-top-right-radius: 22px;
+    border-bottom-right-radius: 22px;
+    border-bottom-left-radius: 22px;
+    border-left-color: rgb(217, 154, 75);
+    border-right-color: rgb(217, 154, 75);
+    border-top-color: rgb(217, 154, 75);
+    border-bottom-color: rgb(217, 154, 75);
+    transition-property: background-color, height, -unity-text-outline-color;
+    transition-duration: 0.1s, 0.2s, 0.2s;
+    transition-timing-function: ease-out, ease-out, ease-out;
+    transition-delay: 0s, 0s, 0s;
+    padding-top: 0%;
+    padding-right: 0;
+    padding-bottom: 0%;
+    padding-left: 0;
+    flex-shrink: 1;
+    flex-basis: auto;
+}
+
+.MenuButtonStyle:hover {
+    -unity-background-image-tint-color: rgb(0, 0, 0);
+    background-color: rgb(255, 217, 32);
+    height: 131px;
+    -unity-text-outline-color: rgb(255, 151, 0);
+    color: rgb(255, 255, 255);
+    border-left-color: rgb(255, 154, 0);
+    border-right-color: rgb(255, 154, 0);
+    border-top-color: rgb(255, 154, 0);
+    border-bottom-color: rgb(255, 154, 0);
+    flex-shrink: 1;
+}
+
+.TexImputStyle {
+    background-color: rgba(156, 107, 26, 0.42);
+    width: 84%;
+    height: 9%;
+    flex-direction: row;
+    align-self: center;
+    justify-content: space-between;
+    align-content: stretch;
+    border-top-width: 4px;
+    border-right-width: 4px;
+    border-bottom-width: 4px;
+    border-left-width: 4px;
+    border-left-color: rgb(140, 83, 39);
+    border-right-color: rgb(140, 83, 39);
+    border-top-color: rgb(140, 83, 39);
+    border-bottom-color: rgb(140, 83, 39);
+    border-top-left-radius: 25px;
+    border-top-right-radius: 25px;
+    border-bottom-right-radius: 25px;
+    border-bottom-left-radius: 25px;
+    color: rgb(0, 0, 0);
+    font-size: 30px;
+    -unity-font-definition: url("project://database/Assets/TextMesh%20Pro/Examples%20&%20Extras/Fonts/Roboto-Bold.ttf?fileID=12800000&guid=4beb055f07aaff244873dec698d0363e&type=3#Roboto-Bold");
+    white-space: normal;
+    -unity-text-align: upper-center;
+    -unity-text-auto-size: none;
+    -unity-text-generator: standard;
+    -unity-paragraph-spacing: 0;
+    text-overflow: clip;
+    -unity-text-outline-width: 0;
+    -unity-font-style: normal;
+    -unity-background-image-tint-color: rgb(255, 255, 255);
+    -unity-slice-type: sliced;
+    margin-top: 24px;
+    margin-right: 24px;
+    margin-bottom: 24px;
+    margin-left: 24px;
+}
+
+.Contenedor {
+    background-color: rgba(164, 42, 42, 0);
+    width: 100%;
+    height: 100%;
+    flex-direction: row;
+}
+
+.Izq {
+    background-color: rgba(164, 42, 42, 0);
+    height: 100%;
+    min-width: 601px;
+    max-width: 400px;
+    justify-content: space-around;
+    align-self: center;
+}
+
+.Der {
+    flex-grow: 1;
+    flex-direction: row;
+    background-color: rgba(164, 42, 42, 0);
+    justify-content: space-around;
+    align-self: stretch;
+}

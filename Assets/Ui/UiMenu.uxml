@@ -1,0 +1,41 @@
+<ui:UXML xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" noNamespaceSchemaLocation="../../UIElementsSchema/UIElements.xsd" editor-extension-mode="False">
+    <Style src="project://database/Assets/Ui/UIStile.uss?fileID=7433441132597879392&amp;guid=86d0a5a0e3412a04899143ba4e930a9e&amp;type=3#UIStile"/>
+    <ui:VisualElement name="BackGround" tabindex="0" class="Contenedor" style="background-color: rgb(125, 93, 57);">
+        <ui:VisualElement name="Izq" class="Izq" style="justify-content: space-around; align-items: stretch; align-self: flex-start; align-content: stretch; flex-direction: column;">
+            <ui:VisualElement name="Title" style="flex-grow: 1; background-color: rgba(42, 70, 164, 0); width: 319px;">
+                <ui:Label text="Chesters" name="Title" tabindex="2" style="-unity-font-definition: url(&quot;project://database/Assets/TextMesh%20Pro/Examples%20&amp;%20Extras/Fonts/Oswald-Bold.ttf?fileID=12800000&amp;guid=c9f6d0e7bc8541498c9a4799ba184ede&amp;type=3#Oswald-Bold&quot;); font-size: 206px; top: 15%; justify-content: flex-start; align-content: auto; align-self: flex-start; left: 10%; right: 0%; bottom: 0%; color: rgb(255, 168, 0); -unity-text-outline-width: 5px; -unity-text-outline-color: rgb(0, 0, 0); white-space: nowrap; letter-spacing: 12px; word-spacing: 0; border-top-width: 0; border-left-color: rgba(0, 0, 0, 0); border-right-color: rgba(0, 0, 0, 0); border-top-color: rgba(0, 0, 0, 0); border-bottom-color: rgba(0, 0, 0, 0); border-top-left-radius: 0; border-top-right-radius: 0; border-bottom-right-radius: 0; border-bottom-left-radius: 0; border-right-width: 0; border-bottom-width: 0; border-left-width: 0; padding-top: 0; padding-right: 0; padding-bottom: 0; padding-left: 0; margin-top: 0; margin-right: 0; margin-bottom: 10%; margin-left: 0;"/>
+            </ui:VisualElement>
+            <ui:VisualElement tabindex="0" name="BurronContainer" style="flex-grow: 0; flex-shrink: 1; background-color: rgb(147, 118, 84); align-self: center; align-content: stretch; justify-content: space-around; align-items: center; flex-direction: column; top: auto; position: relative; flex-wrap: nowrap; height: 86px; width: 95%; opacity: 1; margin-top: 0; margin-left: 0; padding-top: 0%; padding-bottom: 0%; border-top-left-radius: 5%; border-top-right-radius: 5%; border-bottom-right-radius: 5%; border-bottom-left-radius: 5%; border-left-color: rgb(164, 127, 50); border-right-color: rgb(164, 127, 50); border-top-color: rgb(164, 127, 50); border-bottom-color: rgb(164, 127, 50); border-top-width: 10px; border-right-width: 10px; border-bottom-width: 10px; border-left-width: 10px; flex-basis: 40%; overflow: hidden; margin-right: 0; margin-bottom: 0;">
+                <ui:Button text="Play" name="Playb" class="MenuButtonStyle"/>
+                <ui:Button text="Options" name="Optionsb" class="MenuButtonStyle" style="flex-direction: column; left: auto; right: auto;"/>
+                <ui:Button text="Extras" name="Extrasb" class="MenuButtonStyle" style="flex-direction: column; left: auto; right: auto;"/>
+                <ui:Button text="Exit" name="Exitb" class="MenuButtonStyle"/>
+            </ui:VisualElement>
+            <ui:VisualElement name="end" style="flex-grow: 1; background-color: rgba(164, 42, 42, 0);"/>
+        </ui:VisualElement>
+        <ui:VisualElement name="Der" class="Der" style="overflow: visible; display: flex; visibility: visible;">
+            <ui:VisualElement name="Hangar" style="flex-grow: 1; background-color: rgb(87, 80, 72); min-width: 35px; width: 98%; height: 686px; position: absolute; right: 0; bottom: 0; margin-top: 0%; margin-right: 2%; margin-bottom: 2%; margin-left: 0%; padding-top: 1%; padding-right: 1%; padding-bottom: 1%; padding-left: 1%; border-top-left-radius: 57px; border-top-right-radius: 57px; border-bottom-right-radius: 57px; border-bottom-left-radius: 57px; border-top-width: 0; border-right-width: 0; border-bottom-width: 0; border-left-width: 0; border-left-color: rgb(101, 90, 67); border-right-color: rgb(101, 90, 67); border-top-color: rgb(101, 90, 67); border-bottom-color: rgb(101, 90, 67); align-self: center; display: flex;">
+                <ui:VisualElement name="PlayOptions" class="Contenedor" style="display: flex;">
+                    <ui:VisualElement name="HostSide" style="flex-grow: 1; background-color: rgba(179, 180, 149, 0.2); align-items: center; justify-content: flex-start; width: 50%; height: 100%; align-content: stretch; align-self: center; border-right-width: 1.5px; border-left-color: rgb(0, 0, 0); border-right-color: rgb(0, 0, 0); border-top-color: rgb(0, 0, 0); border-bottom-color: rgb(0, 0, 0); border-top-left-radius: 45px; border-top-right-radius: 0; border-bottom-right-radius: 0; border-bottom-left-radius: 45px;">
+                        <ui:Button text="Host" class="MenuButtonStyle"/>
+                        <ui:TextField label="MaxPlayers&#10;" value="" placeholder-text="(Recomended 3-6)" class="TexImputStyle TextFondo"/>
+                        <ui:TextField label="MaxPlayers&#10;" value="" placeholder-text="(Recomended 3-6)" class="TexImputStyle TextFondo"/>
+                        <ui:TextField label="MaxPlayers&#10;" value="" placeholder-text="(Recomended 3-6)" class="TexImputStyle TextFondo"/>
+                    </ui:VisualElement>
+                    <ui:VisualElement name="ClientSize" style="flex-grow: 1; background-color: rgba(130, 114, 101, 0.498); justify-content: space-between; align-items: center; align-self: stretch; width: 50%; height: 100%; border-left-width: 1.5px; border-left-color: rgb(0, 0, 0); border-right-color: rgb(0, 0, 0); border-top-color: rgb(0, 0, 0); border-bottom-color: rgb(0, 0, 0); border-top-left-radius: 0; border-top-right-radius: 45px; border-bottom-right-radius: 45px; border-bottom-left-radius: 0;">
+                        <ui:Button text="Join" class="MenuButtonStyle"/>
+                    </ui:VisualElement>
+                </ui:VisualElement>
+                <ui:VisualElement name="Options" class="Contenedor" style="display: none;">
+                    <ui:VisualElement name="HostSide" style="flex-grow: 1; background-color: rgba(179, 180, 149, 0.2); align-items: center; justify-content: space-around; width: 50%; height: 100%; align-content: stretch; align-self: center; border-right-width: 1.5px; border-left-color: rgb(0, 0, 0); border-right-color: rgb(0, 0, 0); border-top-color: rgb(0, 0, 0); border-bottom-color: rgb(0, 0, 0); border-top-left-radius: 45px; border-top-right-radius: 0; border-bottom-right-radius: 0; border-bottom-left-radius: 45px;">
+                        <ui:Button text="Host" class="MenuButtonStyle"/>
+                        <ui:Button text="Host" class="MenuButtonStyle"/>
+                        <ui:Button text="Host" class="MenuButtonStyle"/>
+                        <ui:Button text="Host" class="MenuButtonStyle"/>
+                        <ui:Button text="Host" class="MenuButtonStyle"/>
+                    </ui:VisualElement>
+                </ui:VisualElement>
+            </ui:VisualElement>
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>
