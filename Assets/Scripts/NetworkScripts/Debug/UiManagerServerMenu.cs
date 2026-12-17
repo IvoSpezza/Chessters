@@ -1,12 +1,13 @@
 
-using UnityEngine;
+using Steamworks;
+using System.Runtime.InteropServices.ComTypes;
 using TMPro;
+using UnityEngine;
 using UnityEngine.UIElements;
 
 public class UiManagerServerMenu : MonoBehaviour
 {
     private UIDocument _menu;
-
 
     [Header("Botones")]
     private Button _playButt;
@@ -20,42 +21,23 @@ public class UiManagerServerMenu : MonoBehaviour
     [Header("Contenedores")]
     private VisualElement _playOptions;
     private VisualElement _options;
-
     private VisualElement _active;
 
     [Header("Conexión")]
-    [Tooltip("En modo Steam se utiliza para ingresar el SteamID del Host. En modo Local permanece oculto.")]
-    private TMP_InputField ipInput;
+    [Tooltip("SteamID del Host. Solo se utiliza en modo Steam.")]
+    private TextField _idInput;
 
-    [Header("Jugador")]
-    [Tooltip("Nombre que se mostrará sobre el personaje durante la partida.")]
-    private TMP_InputField playerNameInput;
+    [Header("Config")]
+    private TextField _maxPlayers;
 
     [Header("Mensajes")]
-    [Tooltip("Opcional: texto donde se muestran los errores de conexión.")]
-    private TMP_Text errorText;
+    [SerializeField] private TMP_Text errorText;
 
     private SessionManager _session;
 
     private void OnEnable()
     {
         GetUiElements();
-    }
-
-    private void GetUiElements()
-    {
-        _menu = GetComponent<UIDocument>();
-
-        VisualElement root = _menu.rootVisualElement;
-
-        _playButt = root.Q<Button>("Playb");
-        _optionsButt = root.Q<Button>("Optionsb");
-        _extraButt = root.Q<Button>("Extrasb");
-        _exitButt = root.Q<Button>("Exitb");
-
-        _playOptions = root.Q<VisualElement>("PlayOptions");
-        _options = root.Q<VisualElement>("Options");
-        _active = _playOptions;
     }
 
     private void Start()
@@ -67,9 +49,8 @@ public class UiManagerServerMenu : MonoBehaviour
             Debug.LogError(
                 "[UiManagerServerMenu] No se encontró SessionManager."
             );
-
             return;
-        }      
+        }
 
         if (errorText != null)
             errorText.text = "";
@@ -77,15 +58,6 @@ public class UiManagerServerMenu : MonoBehaviour
         ConfigureConnectionInput();
 
         ButtonConecter();
-
-        if (playerNameInput == null && ipInput != null)
-            CreatePlayerNameInput();
-
-        if (playerNameInput != null)
-        {
-            playerNameInput.characterLimit = 24;
-            playerNameInput.text = _session.LocalPlayerName;
-        }
 
         _session.OnConnectionError += ShowError;
     }
@@ -99,60 +71,35 @@ public class UiManagerServerMenu : MonoBehaviour
     // CONFIGURACIÓN DE LA UI
     // =========================================================
 
-    private void ConfigureConnectionInput()
+    private void GetUiElements()
     {
-        if (ipInput == null)
-            return;
+        _menu = GetComponent<UIDocument>();
 
-        bool isSteam =
-            _session.CurrentNetworkMode == SessionManager.NetworkMode.Steam;
+        VisualElement root = _menu.rootVisualElement;
 
-        ipInput.gameObject.SetActive(isSteam);
+        _playButt = root.Q<Button>("Playb");
+        _optionsButt = root.Q<Button>("Optionsb");
+        _extraButt = root.Q<Button>("Extrasb");
+        _exitButt = root.Q<Button>("Exitb");
 
-        if (ipInput.placeholder is TMP_Text placeholder)
-        {
-            placeholder.text = isSteam
-                ? "SteamID del Host"
-                : "Conexión local";
-        }
+        _hostButton = root.Q<Button>("HostB");
+        _joinButton = root.Q<Button>("JoinB");
 
-        ipInput.text = "";
+        _playOptions = root.Q<VisualElement>("PlayOptions");
+        _options = root.Q<VisualElement>("Options");
+
+        HideVisualElement(_playOptions);
+        HideVisualElement(_options);
     }
 
-    private void CreatePlayerNameInput()
+    private void ConfigureConnectionInput()
     {
-        if (ipInput == null)
+        if (_idInput == null)
             return;
 
-        GameObject inputObject = Instantiate(
-            ipInput.gameObject,
-            ipInput.transform.parent
-        );
+        bool isSteam = _session.CurrentNetworkMode == SessionManager.NetworkMode.Steam;
 
-        inputObject.name = "Player Name Input";
-
-        playerNameInput = inputObject.GetComponent<TMP_InputField>();
-
-        if (playerNameInput == null)
-        {
-            Debug.LogError(
-                "[UiManagerServerMenu] No se pudo crear el campo de nombre."
-            );
-
-            Destroy(inputObject);
-            return;
-        }
-
-        playerNameInput.text = "";
-        playerNameInput.characterLimit = 24;
-
-        RectTransform inputRect =
-            inputObject.GetComponent<RectTransform>();
-
-        inputRect.anchoredPosition += new Vector2(0f, -38f);
-
-        if (playerNameInput.placeholder is TMP_Text placeholder)
-            placeholder.text = "Nombre del jugador";
+        _idInput.style.display = isSteam ? DisplayStyle.None: DisplayStyle.Flex;
     }
 
     // =========================================================
@@ -161,20 +108,22 @@ public class UiManagerServerMenu : MonoBehaviour
 
     private void PlayButClick()
     {
-        ShowVisualElement(_playOptions);   
-       
+        ShowVisualElement(_playOptions);
     }
+
     private void OptionsButClick()
     {
         ShowVisualElement(_options);
     }
+
     private void ExtrasButClick()
     {
-        Debug.Log("ext");
+        Debug.Log("Extras");
     }
+
     private void ExitButClick()
     {
-
+        Application.Quit();
     }
 
     private void OnHostClicked()
@@ -184,7 +133,8 @@ public class UiManagerServerMenu : MonoBehaviour
         if (_session == null)
             return;
 
-        SavePlayerName();
+        if (!UpdateSteamPlayerName())
+            return;
 
         _session.StartHost();
     }
@@ -196,17 +146,19 @@ public class UiManagerServerMenu : MonoBehaviour
         if (_session == null)
             return;
 
-        SavePlayerName();
+        if (!UpdateSteamPlayerName())
+            return;
 
         if (_session.CurrentNetworkMode == SessionManager.NetworkMode.Steam)
         {
-            if (ipInput == null || string.IsNullOrWhiteSpace(ipInput.text))
+            if (_idInput == null ||
+                string.IsNullOrWhiteSpace(_idInput.text))
             {
                 ShowError("Ingresá el SteamID del Host.");
                 return;
             }
 
-            _session.StartClient(ipInput.text);
+            _session.StartClient(_idInput.text);
         }
         else
         {
@@ -214,31 +166,59 @@ public class UiManagerServerMenu : MonoBehaviour
         }
     }
 
-    private void ShowVisualElement(VisualElement elementToShow)
-    {
-        _active.style.display = DisplayStyle.None;
-        _active = elementToShow;
-        _active.style.display = DisplayStyle.Flex;
-    }
-
     // =========================================================
     // NOMBRE DEL JUGADOR
     // =========================================================
 
-    private void SavePlayerName()
+    private bool UpdateSteamPlayerName()
     {
-        if (_session == null)
-            return;
+        if (_session.CurrentNetworkMode != SessionManager.NetworkMode.Steam)
+        {
+            _session.SetLocalPlayerName("Pablito");
+            return true;
+        }
+        string steamName = SteamFriends.GetPersonaName();
 
-        _session.SetLocalPlayerName(
-            playerNameInput != null
-                ? playerNameInput.text
-                : ""
-        );
+        if (string.IsNullOrWhiteSpace(steamName))
+        {
+            ShowError("No se pudo obtener el nombre de Steam.");
+            Debug.LogError(
+                "[UiManagerServerMenu] No se pudo obtener el nombre de Steam."
+            );
+            return false;
+        }
+
+        _session.SetLocalPlayerName(steamName);
+
+        Debug.Log($"[UiManagerServerMenu] Nombre de Steam: {steamName}");
+
+        return true;
     }
 
     // =========================================================
-    // MENSAJES Y FACILIDADES
+    // CONTENEDORES
+    // =========================================================
+
+    private void ShowVisualElement(VisualElement elementToShow)
+    {
+        if (elementToShow == null)
+            return;
+
+        if (_active != null)
+            _active.style.display = DisplayStyle.None;
+
+        _active = elementToShow;
+        _active.style.display = DisplayStyle.Flex;
+    }
+
+    private void HideVisualElement(VisualElement elementToHide)
+    {
+        if (elementToHide != null)
+            elementToHide.style.display = DisplayStyle.None;
+    }
+
+    // =========================================================
+    // MENSAJES
     // =========================================================
 
     private void ShowError(string message)
@@ -252,6 +232,10 @@ public class UiManagerServerMenu : MonoBehaviour
         if (errorText != null)
             errorText.text = "";
     }
+
+    // =========================================================
+    // SUSCRIPCIONES
+    // =========================================================
 
     private void ButtonConecter()
     {
@@ -273,6 +257,7 @@ public class UiManagerServerMenu : MonoBehaviour
         if (_joinButton != null)
             _joinButton.clicked += OnJoinClicked;
     }
+
     private void ButtonDisconecter()
     {
         if (_playButt != null)
@@ -291,10 +276,9 @@ public class UiManagerServerMenu : MonoBehaviour
             _hostButton.clicked -= OnHostClicked;
 
         if (_joinButton != null)
-            _hostButton.clicked -= OnHostClicked;
+            _joinButton.clicked -= OnJoinClicked;
 
         if (_session != null)
             _session.OnConnectionError -= ShowError;
     }
-
 }
