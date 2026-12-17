@@ -34,10 +34,10 @@
     border-right-color: rgb(217, 154, 75);
     border-top-color: rgb(217, 154, 75);
     border-bottom-color: rgb(217, 154, 75);
-    transition-property: background-color, height, -unity-text-outline-color;
-    transition-duration: 0.1s, 0.2s, 0.2s;
-    transition-timing-function: ease-out, ease-out, ease-out;
-    transition-delay: 0s, 0s, 0s;
+    transition-property: background-color, height, -unity-text-outline-color, width;
+    transition-duration: 0.1s, 0.3s, 0.2s, 1s;
+    transition-timing-function: ease-out, ease-out-back, ease-out, ease-out-elastic;
+    transition-delay: 0s, 0s, 0s, 0s;
     padding-top: 0%;
     padding-right: 0;
     padding-bottom: 0%;
@@ -120,4 +120,30 @@
     background-color: rgba(164, 42, 42, 0);
     justify-content: space-around;
     align-self: stretch;
+}
+
+.MenuButtonStyle:active {
+    background-color: rgba(155, 255, 61, 0.765);
+    border-left-color: rgb(0, 203, 0);
+    border-right-color: rgb(0, 203, 0);
+    border-top-color: rgb(0, 203, 0);
+    border-bottom-color: rgb(0, 203, 0);
+    color: rgb(6, 113, 8);
+    -unity-text-outline-color: rgb(9, 43, 9);
+    width: 80%;
+    height: 20%;
+}
+
+.TextStile {
+    align-self: center;
+    justify-content: flex-start;
+    align-items: auto;
+    align-content: auto;
+    -unity-font-definition: url("project://database/Assets/TextMesh%20Pro/Examples%20&%20Extras/Fonts/Unity.ttf?fileID=12800000&guid=f4eec857a4fdf2f43be0e9f3d1a984e7&type=3#Unity");
+    color: rgb(0, 0, 0);
+    -unity-text-outline-width: 0.4px;
+    -unity-text-outline-color: rgba(212, 121, 0, 0.314);
+    width: 100%;
+    height: auto;
+    letter-spacing: 4px;
 }
