@@ -1,0 +1,28 @@
+<ui:UXML xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" noNamespaceSchemaLocation="../../UIElementsSchema/UIElements.xsd" editor-extension-mode="False">
+    <Style src="project://database/Assets/Ui/UIStile.uss?fileID=7433441132597879392&amp;guid=86d0a5a0e3412a04899143ba4e930a9e&amp;type=3#UIStile"/>
+    <ui:VisualElement name="MainContainer" class="Contenedor" style="flex-grow: 1;">
+        <ui:VisualElement name="Izq" class="Contenedor" style="flex-grow: 1; align-self: flex-start; justify-content: center;">
+            <ui:VisualElement name="CoppyAndSteamIdShower" style="flex-grow: 0; align-self: flex-start; align-items: center; background-color: rgba(89, 65, 10, 0.761); width: 100%; height: 12%; border-bottom-right-radius: 51px; justify-content: space-around; flex-direction: row; align-content: stretch; flex-shrink: 0;">
+                <ui:Button text="Coppy&#10;" name="CoppyB" class="MenuButtonStyle" style="width: 17%; height: 75%; font-size: 35px; letter-spacing: -4px; -unity-text-outline-width: 2px;"/>
+                <ui:VisualElement name="SteamId" style="flex-grow: 0; background-color: rgba(159, 120, 95, 0.475); width: 81%; height: 78%; -unity-background-image-tint-color: rgba(103, 56, 56, 0.816); justify-content: flex-start; align-self: auto; align-items: center; align-content: flex-start; flex-direction: row; flex-shrink: 0; border-bottom-right-radius: 47px; border-bottom-left-radius: 20px; border-top-left-radius: 20px; border-top-right-radius: 20px;">
+                    <ui:Label text="Code: 19287318920734120&apos;" name="SteamIdText" class="TextStile" style="font-size: 40px; -unity-text-align: upper-center;"/>
+                </ui:VisualElement>
+            </ui:VisualElement>
+        </ui:VisualElement>
+        <ui:VisualElement name="Med" class="Contenedor" style="flex-grow: 1; flex-direction: column; flex-wrap: nowrap; align-self: auto; align-items: center; justify-content: flex-end;">
+            <ui:Button text="Ready" name="Button" class="MenuButtonStyle"/>
+            <ui:Button text="Start" name="Button" class="MenuButtonStyle"/>
+        </ui:VisualElement>
+        <ui:VisualElement name="Der" class="Contenedor" style="flex-grow: 1; flex-direction: column;">
+            <ui:VisualElement name="TopDer" style="flex-grow: 1;">
+                <ui:VisualElement name="PlayersConectedContainer" style="flex-grow: 0; background-color: rgba(98, 80, 38, 0.894); border-bottom-left-radius: 20px; width: 50%; align-self: flex-end; flex-shrink: 0; height: auto;">
+                    <ui:Label text="CONECTED:&#10;" class="TextStile" style="font-size: 41px; -unity-text-align: upper-center; -unity-font-style: bold; background-color: rgba(255, 59, 59, 0);"/>
+                    <ui:VisualElement name="ConectedList" style="flex-grow: 1; background-color: rgba(147, 156, 144, 0.255); border-bottom-left-radius: 30px; background-size: 94% 85%; width: 95%; height: auto; align-self: center; border-top-left-radius: 30px; border-left-color: rgb(111, 63, 17); border-right-color: rgb(111, 63, 17); border-top-color: rgb(111, 63, 17); border-bottom-color: rgb(111, 63, 17); border-top-width: 1px; border-right-width: 1px; border-bottom-width: 1px; border-left-width: 1px; border-top-right-radius: 30px; border-bottom-right-radius: 30px; align-items: center; align-content: center; justify-content: space-between;">
+                        <ui:Label text="Julian&#10;Marcos&#10;Rodrigo" class="TextStile" style="-unity-text-align: upper-left; font-size: 37px; width: 80%;"/>
+                    </ui:VisualElement>
+                </ui:VisualElement>
+            </ui:VisualElement>
+            <ui:VisualElement name="SubDer" style="flex-grow: 1;"/>
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>
