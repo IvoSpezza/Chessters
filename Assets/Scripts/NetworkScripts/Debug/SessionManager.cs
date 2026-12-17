@@ -28,7 +28,7 @@ public class SessionManager : MonoBehaviour
 
     [Header("Jugadores")]
     [SerializeField] private int maxPlayers = 6;
-    [SerializeField, Min(2)] private int minPlayers = 2;
+    [SerializeField, Min(1)] private int minPlayers = 1;
 
     [Header("Configuración de red")]
     [SerializeField] private NetworkMode networkMode = NetworkMode.Local;
