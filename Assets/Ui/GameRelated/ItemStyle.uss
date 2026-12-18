@@ -1,0 +1,56 @@
+/* Tarjeta base */
+.item-card {
+    width: 168px;
+    padding: 12px 12px 10px 12px;
+    align-items: center;
+    background-color: #2b3230;
+    border-width: 2px;
+    border-color: #46514d;
+    border-radius: 14px;
+    transition-property: background-color, border-color;
+    transition-duration: 0.12s;
+}
+
+/* Al pasar el ratón */
+.item-card:hover {
+    background-color: #323b37;
+    border-color: #a48b5b;
+}
+
+/* Modificador de estado: se agrega o quita desde C# */
+.item-card--selected {
+    background-color: #34403a;
+    border-color: #d4b272;
+}
+
+/* La ranura gris, a juego con tu HUD */
+.item-card__slot {
+    width: 88px;
+    height: 88px;
+    align-items: center;
+    justify-content: center;
+    background-color: #4f4f4e;
+    border-width: 2px;
+    border-color: #2a2a29;
+    border-radius: 12px;
+}
+
+/* La imagen dentro de la ranura */
+.item-card__icon {
+    width: 76px;
+    height: 76px;
+    -unity-background-scale-mode: scale-to-fit;
+}
+
+/* El texto del nombre */
+.item-card__name {
+    width: 100%;
+    margin-top: 10px;
+    color: #f2ead7;
+    font-size: 20px;
+    -unity-font-style: bold;
+    -unity-text-align: center;
+    white-space: normal;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}

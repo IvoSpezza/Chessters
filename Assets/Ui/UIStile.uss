@@ -147,3 +147,30 @@
     height: auto;
     letter-spacing: 4px;
 }
+
+.InventorySlot {
+    background-color: rgb(79, 79, 78);
+    width: 125px;
+    height: 125px;
+    margin-top: 1px;
+    margin-right: 1px;
+    margin-bottom: 1px;
+    margin-left: 1px;
+    padding-top: 0;
+    padding-right: 0;
+    padding-bottom: 0;
+    padding-left: 0;
+    border-top-left-radius: 9px;
+    border-top-right-radius: 9px;
+    border-bottom-right-radius: 9px;
+    border-bottom-left-radius: 9px;
+    border-top-width: 3px;
+    border-right-width: 3px;
+    border-bottom-width: 3px;
+    border-left-width: 3px;
+    border-left-color: rgba(36, 36, 36, 0.871);
+    border-right-color: rgba(36, 36, 36, 0.871);
+    border-top-color: rgba(36, 36, 36, 0.871);
+    border-bottom-color: rgba(36, 36, 36, 0.871);
+    -unity-background-image-tint-color: rgb(176, 176, 176);
+}
